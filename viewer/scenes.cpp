@@ -242,6 +242,21 @@ void dominoes(Scene& s) {
     s.world.addImpulseAtPoint(first, tangent * 0.6f, s.world.position(first) + Vec3{ 0, 0.9f, 0 });
 }
 
+void doubleDominoes(Scene& s) {
+    ground(s);
+    const float height = 2.0f;
+    const float thickness = 0.6f;
+    const int count = 12;
+    BodyId first;
+    for (int i = 0; i < count; ++i) {
+        const float x = ((float)i - 0.5f * (float)(count - 1)) * height;
+        const BodyId b = s.add(body({ x, 0.5f * height, 0 }), shape(Box{ { 0.5f * thickness, 0.5f * height, 0.5f } }),
+                               solid(i));
+        if (i == 0) { first = b; }
+    }
+    s.world.addImpulseAtPoint(first, { 1.0f, 0, 0 }, s.world.position(first) + Vec3{ 0, 0.9f, 0 });
+}
+
 void flatLayers(Scene& s) {
     ground(s);
     for (int i = 0; i < 5; ++i) {
@@ -584,6 +599,8 @@ const std::vector<SceneInfo>& sceneList() {
           "a rope, a spring, a planar chain, a bridge and a motor wheel.", joints, { 1, 3, -1 }, 34, 0.5f, 0.3f },
         { "Meshes", "A triangle mesh terrain and a rocking kinematic dish, with 3D and planar bodies falling onto them.", meshes,
           { 1, 2, 0 }, 30, 0.6f, 0.45f },
+        { "Double dominoes", "Bricks one height apart lean on each other until the last one falls, then all lie flat.",
+          doubleDominoes, { 0, 1, 0 }, 28, 0.3f, 0.35f },
     };
     return scenes;
 }

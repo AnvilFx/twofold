@@ -3,6 +3,14 @@
 Notes as I go, newest first. The longer reasoning behind some of this is in
 [decisions](decisions/).
 
+## 2026-11-16 01:19
+
+Added a Double dominoes scene: twelve bricks one height apart. Each falling brick rests on
+the next, so the whole row leans until the last one lands, and then they all fall flat end
+to end. At exactly one height the gap left for a brick lying flat is zero, so it is a fair
+check on how much a falling foot slides. All twelve land flat and sleep. A push of 0.5
+doesn't tip the first brick, and spacing past 1.05 heights leaves at most four leaning.
+
 ## 2026-11-02 15:41
 
 A bug report found three ways to break a world. `step` with a NaN or infinite time now
